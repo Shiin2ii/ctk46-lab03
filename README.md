@@ -1,14 +1,26 @@
-# CTK46 Lab02
+# CTK46 Lab03
 
-Website portfolio cá nhân được xây dựng bằng Next.js, React, TypeScript và Tailwind CSS.
+Phiên bản mở rộng của website portfolio được xây dựng bằng Next.js 15, React 19, TypeScript và Tailwind CSS. Ở `lab03`, dự án không còn chỉ là portfolio tĩnh mà đã bổ sung dữ liệu động, server actions, API routes và các trang tương tác hơn.
 
-## Tính năng
+## Tính năng chính
 
-- Trang chủ giới thiệu cá nhân và kỹ năng
-- Trang giới thiệu, liên hệ và dự án
-- Blog với dynamic routes
-- Avatar cá nhân từ thư mục `public/images`
-- Giao diện responsive cơ bản với Tailwind CSS
+- Trang chủ portfolio với avatar, giới thiệu cá nhân và kỹ năng
+- Trang blog lấy dữ liệu từ JSONPlaceholder và hỗ trợ dynamic route theo `id`
+- Trang chi tiết Pokémon lấy dữ liệu từ PokeAPI
+- Trang guestbook cho phép thêm và xóa lời nhắn
+- Trang liên hệ dùng Server Actions và `zod` để validate dữ liệu
+- Bộ UI components theo hướng `shadcn/ui`
+- Điều hướng đa trang: Home, About, Blog, Projects, Guestbook, Contact
+
+## Khác biệt so với Lab02
+
+- Blog chuyển từ dữ liệu tĩnh sang dữ liệu fetch từ API bên ngoài
+- Dynamic route blog đổi sang `blog/[id]` thay vì cấu trúc cũ
+- Thêm module Pokédex với danh sách và trang chi tiết Pokémon
+- Thêm guestbook với API route nội bộ tại `src/app/api/guestbook`
+- Form liên hệ được nâng cấp bằng Server Actions và validate bằng `zod`
+- Giao diện dùng thêm các UI component tái sử dụng như `Card`, `Badge`, `Input`, `Textarea`
+- Cấu trúc dự án lớn hơn và tách rõ `app`, `api`, `types`, `lib`, `components/ui`
 
 ## Công nghệ sử dụng
 
@@ -16,18 +28,26 @@ Website portfolio cá nhân được xây dựng bằng Next.js, React, TypeScri
 - React 19
 - TypeScript
 - Tailwind CSS
-- PostCSS
+- Zod
+- clsx
+- class-variance-authority
+- tailwind-merge
+- lucide-react
 
 ## Cài đặt và chạy dự án
 
-Yêu cầu: Node.js 18.18+ hoặc 20+
+Yêu cầu:
+
+- Node.js 18.18+ hoặc 20+
+
+Chạy local:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Sau khi chạy, mở:
+Mở trình duyệt tại:
 
 ```bash
 http://localhost:3000
@@ -46,31 +66,36 @@ http://localhost:3000
 src/
   app/
     about/
+    api/
     blog/
     contact/
+    guestbook/
+    pokemon/
     projects/
-    page.tsx
-    layout.tsx
+    types/
   components/
+    ui/
   data/
+  lib/
 public/
   images/
 ```
 
-## Tùy chỉnh avatar
+## Một số route nổi bật
 
-Avatar đang được hiển thị tại file `src/app/page.tsx` bằng ảnh trong thư mục `public/images`.
+- `/`: trang chủ portfolio
+- `/blog`: danh sách bài viết từ API
+- `/blog/[id]`: chi tiết bài viết
+- `/pokemon`: danh sách Pokémon
+- `/pokemon/[id]`: chi tiết Pokémon
+- `/guestbook`: sổ lưu bút
+- `/contact`: form liên hệ có validate
 
-Bạn có thể thay ảnh bằng cách:
+## Ghi chú
 
-1. Thêm file ảnh vào `public/images`
-2. Cập nhật đường dẫn `src` trong `src/app/page.tsx`
-
-Ví dụ:
-
-```tsx
-<Image src="/images/avatar.jpg" alt="Avatar" fill priority className="object-cover" />
-```
+- Guestbook hiện dùng dữ liệu lưu trong bộ nhớ (`in-memory`) để minh họa API route
+- Blog dùng `revalidate` khi fetch dữ liệu để mô phỏng ISR
+- Avatar có thể thay bằng ảnh trong `public/images`
 
 ## Tác giả
 
